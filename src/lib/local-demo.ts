@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CATS, DEMO_USERS } from './constants';
 import { computeSavingsMinor } from './money';
+import { getSeedImage } from './seed-images';
 import type {
   Campus,
   Category,
@@ -58,6 +59,7 @@ interface StoredSupport {
 }
 
 interface DemoDB {
+  seedImagesVersion?: number;
   profiles: Profile[];
   listings: StoredListing[];
   orders: Order[];
@@ -79,6 +81,7 @@ function daysAgo(days: number): string {
 function createInitialDb(): DemoDB {
   const now = new Date().toISOString();
   return {
+    seedImagesVersion: 1,
     profiles: [
       {
         id: DEMO_USERS.seller.id,
@@ -106,7 +109,7 @@ function createInitialDb(): DemoDB {
         currency: 'INR',
         category: 'Electronics',
         condition: 'Like new',
-        image_url: null,
+        image_url: '/images/calculator.jpg',
         pickup_location: 'Library entrance',
         campus: 'North Campus',
         status: 'available',
@@ -124,7 +127,7 @@ function createInitialDb(): DemoDB {
         currency: 'INR',
         category: 'Books',
         condition: 'Good',
-        image_url: null,
+        image_url: '/images/engineering-mathematics.jpg',
         pickup_location: 'Academic Block A',
         campus: 'City Campus',
         status: 'available',
@@ -142,7 +145,7 @@ function createInitialDb(): DemoDB {
         currency: 'INR',
         category: 'Electronics',
         condition: 'Good',
-        image_url: null,
+        image_url: '/images/headphones.jpg',
         pickup_location: 'Student Centre',
         campus: 'Lakeside Campus',
         status: 'available',
@@ -160,7 +163,7 @@ function createInitialDb(): DemoDB {
         currency: 'INR',
         category: 'Hostel',
         condition: 'Like new',
-        image_url: null,
+        image_url: '/images/study-lamp.jpg',
         pickup_location: 'Hostel B lobby',
         campus: 'North Campus',
         status: 'available',
@@ -196,7 +199,7 @@ function createInitialDb(): DemoDB {
         currency: 'INR',
         category: 'Hostel',
         condition: 'Good',
-        image_url: null,
+        image_url: '/images/kettle.jpg',
         pickup_location: 'Hostel C gate',
         campus: 'Lakeside Campus',
         status: 'available',
@@ -214,7 +217,7 @@ function createInitialDb(): DemoDB {
         currency: 'INR',
         category: 'Clothing',
         condition: 'Fair',
-        image_url: null,
+        image_url: '/images/backpack.jpg',
         pickup_location: 'Sports complex',
         campus: 'North Campus',
         status: 'available',
@@ -258,6 +261,13 @@ function loadDb(): DemoDB {
     if (fs.existsSync(filePath)) {
       const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as DemoDB;
       if (parsed && Array.isArray(parsed.listings)) {
+        if (!parsed.seedImagesVersion) {
+          for (const listing of parsed.listings) {
+            if (!listing.image_url) listing.image_url = getSeedImage(listing.id);
+          }
+          parsed.seedImagesVersion = 1;
+          persistDb(parsed);
+        }
         memoryDb = parsed;
         return memoryDb;
       }

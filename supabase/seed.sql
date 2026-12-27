@@ -58,7 +58,7 @@ values
     'Casio Scientific Calculator',
     'Used for one semester. All keys work, slide cover included.',
     60000, 110000, 'INR',
-    'Electronics', 'Like new', null,
+    'Electronics', 'Like new', '/images/calculator.jpg',
     'Library entrance', 'North Campus', 'available',
     now() - interval '1 day'
   ),
@@ -68,7 +68,7 @@ values
     'Engineering Mathematics Book',
     'Some pencil notes in the margins. No torn pages.',
     25000, 65000, 'INR',
-    'Books', 'Good', null,
+    'Books', 'Good', '/images/engineering-mathematics.jpg',
     'Academic Block A', 'City Campus', 'available',
     now() - interval '2 days'
   ),
@@ -78,7 +78,7 @@ values
     'Wireless Headphones',
     'Clear sound and a battery that lasts through a study day.',
     90000, 199900, 'INR',
-    'Electronics', 'Good', null,
+    'Electronics', 'Good', '/images/headphones.jpg',
     'Student Centre', 'Lakeside Campus', 'available',
     now() - interval '3 days'
   ),
@@ -88,7 +88,7 @@ values
     'Study Lamp',
     'Adjustable neck with warm light. Barely used.',
     35000, 69900, 'INR',
-    'Hostel', 'Like new', null,
+    'Hostel', 'Like new', '/images/study-lamp.jpg',
     'Hostel B lobby', 'North Campus', 'available',
     now() - interval '4 days'
   ),
@@ -108,7 +108,7 @@ values
     'Hostel Kettle',
     '1.5 litre electric kettle, descaled and clean.',
     50000, 95000, 'INR',
-    'Hostel', 'Good', null,
+    'Hostel', 'Good', '/images/kettle.jpg',
     'Hostel C gate', 'Lakeside Campus', 'available',
     now() - interval '6 days'
   ),
@@ -118,7 +118,7 @@ values
     'College Backpack',
     'Roomy, with a padded laptop sleeve. Slight wear at the base.',
     70000, 150000, 'INR',
-    'Clothing', 'Fair', null,
+    'Clothing', 'Fair', '/images/backpack.jpg',
     'Sports complex', 'North Campus', 'available',
     now() - interval '8 days'
   ),
